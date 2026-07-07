@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN TOKENS
+   Brand: Dulcis & Bloom — warm, boutique, handcrafted, calming
+   ============================================================ */
+@theme {
+  /* Color palette */
+  --color-pastel-green: #A9C4A0;
+  --color-sage: #839E7A;
+  --color-sage-deep: #5B7852;
+  --color-cream: #FBF7F0;
+  --color-ivory: #FFFDF9;
+  --color-beige: #EFE5D4;
+  --color-light-sage: #E3EBDD;
+  --color-blush: #F1D8DD;
+  --color-blush-deep: #E3B7C0;
+  --color-ink: #3A4234;
+  --color-ink-soft: #6D7566;
+  --color-line: #E4DECE;
+
+  /* Fonts */
+  --font-display: 'Poppins', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+  --font-ui: 'DM Sans', sans-serif;
+
+  /* Radius */
+  --radius-xl: 28px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+}
+
+/* Focus visibility for accessibility */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2.5px solid var(--color-sage-deep);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--color-blush-deep);
+  color: var(--color-ink);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Utility: eyebrow label used across the site as a structural device
+   (boutique product-tag / ribbon-label feel) */
+.eyebrow {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-sage-deep);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.eyebrow::before {
+  content: '';
+  width: 20px;
+  height: 1.5px;
+  background: var(--color-sage-deep);
+}
+
+/* Custom scrollbar for cart drawer */
+.scroll-thin::-webkit-scrollbar { width: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 10px; }
